@@ -1,181 +1,76 @@
 /* ===================================================================
-   GELI-GELI ODYSSEY — design tokens
-   Deep navy and warm gold, built for a "flagship hotel spa" register:
-   more contrast, more weight in the display type, a metallic accent
-   used with restraint against near-black blue.
+   GELI-GELI ODYSSEY — "Slow the night down"
+   Oxblood-black, bone, ember & rosewood. Variable-font typography that
+   breathes. Variable names kept stable so the booking page reskins too.
 =================================================================== */
-
 :root {
-  /* color */
-  --bg: #070b16;
-  --bg-alt: #050813;
-  --surface: #0e1526;
-  --surface-raised: #141d33;
-  --line: rgba(226, 202, 155, 0.14);
-  --line-strong: rgba(226, 202, 155, 0.3);
-  --ink: #f4f1e8;
-  --ink-muted: #b6bccd;
-  --ink-faint: #7d84a0;
-  --gold: #cc9f4c;
-  --gold-strong: #e8c47a;
-  --gold-dim: #8a7239;
+  --bg: #0d0709;
+  --bg-alt: #080406;
+  --surface: #170c10;
+  --surface-raised: #22121a;
+  --line: rgba(240, 205, 185, 0.14);
+  --line-strong: rgba(240, 205, 185, 0.32);
+  --ink: #f6ebe2;
+  --ink-muted: #c9b3a8;
+  --ink-faint: #8c7468;
+  --gold: #d9825b;          /* ember */
+  --gold-strong: #f0a877;
+  --gold-dim: #8e4f3a;
+  --rose: #a63d54;          /* rosewood */
+  --sand: #e9d2be;
 
-  /* type */
   --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
 
-  /* scale — a notch bolder/larger for a flagship feel */
   --step-1: clamp(2.9rem, 2.1rem + 3.4vw, 5.4rem);
   --step-2: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
   --step-3: clamp(1.15rem, 1.1rem + 0.3vw, 1.4rem);
-
-  /* rhythm */
   --gutter: clamp(1.25rem, 1rem + 2vw, 3rem);
-  --section-y: clamp(4.5rem, 3.6rem + 3.8vw, 8.5rem);
-  --content-max: 1220px;
-
+  --section-y: clamp(5rem, 4rem + 5vw, 10rem);
+  --content-max: 1320px;
   color-scheme: dark;
 }
 
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.08;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
-p { margin: 0; }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-ul { margin: 0; padding: 0; list-style: none; }
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+::selection { background: var(--rose); color: var(--ink); }
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: var(--bg-alt); } ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
 
-::selection {
-  background: var(--gold);
-  color: var(--bg-alt);
-}
+/* The night falls as you scroll: dusk plum → deep black */
+@keyframes nightfall { from { background-color: #26111a; } 55% { background-color: #0d0709; } to { background-color: #050203; } }
+@supports (animation-timeline: scroll()) { body { animation: nightfall linear both; animation-timeline: scroll(root); } }
 
-:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
+/* film grain */
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-/* --- shared layout primitives ------------------------------------ */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; line-height: .95; letter-spacing: -.03em; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
 
-.shell {
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
+.shell { width: min(100% - 2 * var(--gutter), var(--content-max)); margin-inline: auto; }
+.section { padding-block: var(--section-y); position: relative; }
+.section-head { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.section-head h2 { font-size: clamp(2.8rem, 1.5rem + 7vw, 8rem); }
+.section-head p { color: var(--ink-muted); max-width: 46ch; margin-top: 1.2rem; }
+.eyebrow { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: .8rem; }
+.eyebrow::before { content: ''; width: 2.2rem; height: 1px; background: currentColor; }
+.rule { border: 0; height: 1px; background: var(--line); }
+.serif-i { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.outline { color: transparent; -webkit-text-stroke: 1px var(--ink-muted); }
 
-.section {
-  padding-block: var(--section-y);
-}
+.btn { display: inline-flex; align-items: center; gap: .7rem; padding: 1.05rem 1.9rem; border-radius: 999px; font-size: .82rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; border: 1px solid transparent; transition: all .35s cubic-bezier(.2,.7,.2,1); white-space: nowrap; }
+.btn-primary { background: var(--sand); color: #2a1012; }
+.btn-primary:hover { background: var(--gold-strong); box-shadow: 0 0 60px -6px rgba(240,168,119,.65); transform: translateY(-2px); }
+.btn-ghost { border-color: var(--line-strong); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold-strong); }
+.btn-block { width: 100%; justify-content: center; }
 
-.section-head {
-  max-width: 42ch;
-}
-
-.section-head h2 {
-  font-size: var(--step-2);
-}
-
-.section-head p {
-  margin-top: 0.9rem;
-  color: var(--ink-muted);
-  font-size: var(--step-3);
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.8rem;
-  color: var(--gold-strong);
-  font-family: var(--font-display);
-  font-style: italic;
-  margin-bottom: 0.9rem;
-}
-
-.rule {
-  border: none;
-  border-top: 1px solid var(--line);
-  margin: 0;
-}
-
-/* --- buttons -------------------------------------------------------- */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 1rem 1.8rem;
-  border-radius: 1px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  border: 1px solid transparent;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease,
-    box-shadow 0.2s ease, transform 0.2s ease;
-  white-space: nowrap;
-}
-
-.btn-primary {
-  background: linear-gradient(155deg, var(--gold-strong), var(--gold) 70%);
-  color: #1a1408;
-  box-shadow: 0 8px 24px -10px rgba(204, 159, 76, 0.55);
-}
-.btn-primary:hover {
-  background: linear-gradient(155deg, var(--gold-strong), var(--gold-strong));
-  box-shadow: 0 10px 30px -8px rgba(204, 159, 76, 0.7);
-  transform: translateY(-1px);
-}
-
-.btn-ghost {
-  border-color: var(--line-strong);
-  color: var(--ink);
-  background: transparent;
-}
-.btn-ghost:hover {
-  border-color: var(--gold);
-  color: var(--gold-strong);
-}
-
-.btn-block {
-  width: 100%;
-  justify-content: center;
-}
+/* scroll-driven reveal (visible by default if unsupported) */
+@keyframes rise { from { opacity: 0; transform: translateY(60px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@supports (animation-timeline: view()) { .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

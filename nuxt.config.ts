@@ -10,6 +10,7 @@ export default defineNuxtConfig({
       title: 'Geli-Geli Odyssey — On-Call Massage, Kuala Lumpur',
       meta: [
         { charset: 'utf-8' },
+        { name: 'theme-color', content: '#0d0709' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
@@ -23,8 +24,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href:
-            'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap'
         }
       ]
     }

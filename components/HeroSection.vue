@@ -1,181 +1,62 @@
 <script setup lang="ts">
 const config = useRuntimeConfig()
+const hero = ref<HTMLElement | null>(null)
+let raf = 0, lastMove = 0
+function set(x: number, y: number) { hero.value?.style.setProperty('--lx', x + 'px'); hero.value?.style.setProperty('--ly', y + 'px') }
+function onMove(e: PointerEvent) { const r = hero.value!.getBoundingClientRect(); lastMove = performance.now(); set(e.clientX - r.left, e.clientY - r.top) }
+onMounted(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const loop = (t: number) => { // idle: the "candle" drifts on its own (also for touch screens)
+    if (!reduce && t - lastMove > 1800 && hero.value) { const w = hero.value.clientWidth, h = hero.value.clientHeight
+      set(w * (0.62 + Math.sin(t / 2300) * 0.18), h * (0.55 + Math.cos(t / 1900) * 0.15)) }
+    raf = requestAnimationFrame(loop) }
+  set(innerWidth * 0.62, innerHeight * 0.55); raf = requestAnimationFrame(loop)
+})
+onBeforeUnmount(() => cancelAnimationFrame(raf))
 </script>
 
 <template>
-  <section class="hero">
-    <div class="hero-media">
-      <img
-        src="/images/hero-spa.jpg"
-        alt="A prepared massage tray with oils, rolled towels and candlelight, set beside the treatment bed"
-        class="hero-img"
-        fetchpriority="high"
-      />
-      <div class="hero-scrim" />
-    </div>
+  <section ref="hero" class="hero" @pointermove="onMove">
+    <img src="/images/hero-spa.jpg" alt="Candlelight, warm oils and rolled towels beside a treatment bed" class="photo" fetchpriority="high" />
+    <div class="dark" />
 
-    <div class="shell hero-content">
-      <p class="eyebrow">{{ config.public.serviceCity }}, by appointment</p>
+    <p class="vert">{{ config.public.serviceCity }} — by appointment</p>
+
+    <div class="shell stack">
+      <p class="eyebrow">Private on-call massage · {{ config.public.operatingHours }}</p>
       <h1>
-        A ten-star escape,<br />
-        delivered to your door.
+        <BreatheText class="l1" text="Slow" interactive :lo="120" :hi="800" /><br />
+        <span class="l2 serif-i">the night</span><br />
+        <BreatheText class="l3 outline" text="down." interactive :lo="100" :hi="700" />
       </h1>
-      <p class="lede">
-        {{ config.public.businessName }} brings flagship-hotel-grade massage
-        to your room — private therapists, considered ritual, nothing
-        rushed. Reserve in minutes, confirmed by a person on WhatsApp.
-      </p>
-      <div class="hero-actions">
-        <NuxtLink to="/booking" class="btn btn-primary">Reserve a session</NuxtLink>
-        <a href="#services" class="btn btn-ghost">View treatments</a>
+      <div class="bottom">
+        <p class="lede">Lights low. Hands warm. A therapist at your door — hotel, home or suite — and nowhere else you need to be.</p>
+        <div class="actions">
+          <NuxtLink to="/booking" class="btn btn-primary">Reserve a session →</NuxtLink>
+          <a href="#hours" class="btn btn-ghost">The hours</a>
+        </div>
       </div>
     </div>
-
-    <aside class="hero-panel">
-      <p class="panel-label">Currently reserving</p>
-      <dl>
-        <div>
-          <dt>Hours</dt>
-          <dd>{{ config.public.operatingHours }}</dd>
-        </div>
-        <div>
-          <dt>Arrival</dt>
-          <dd>Typically within the hour</dd>
-        </div>
-      </dl>
-    </aside>
+    <span class="cue">scroll · the evening begins</span>
   </section>
 </template>
 
 <style scoped>
-.hero {
-  position: relative;
-  min-height: min(92vh, 900px);
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-
-.hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 68% 30%;
-}
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(5, 8, 19, 0.55) 0%, rgba(5, 8, 19, 0.25) 32%, rgba(5, 8, 19, 0.65) 68%, var(--bg) 96%),
-    linear-gradient(100deg, rgba(5, 8, 19, 0.92) 8%, rgba(5, 8, 19, 0.55) 42%, rgba(5, 8, 19, 0.1) 68%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  padding-block: clamp(6rem, 5rem + 6vw, 9rem) clamp(4rem, 3rem + 4vw, 6rem);
-  max-width: 780px;
-}
-
-.hero-content .eyebrow {
-  color: var(--gold-strong);
-}
-
-.hero-content h1 {
-  font-size: var(--step-1);
-  color: var(--ink);
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
-}
-
-.lede {
-  margin-top: 1.5rem;
-  max-width: 46ch;
-  font-size: var(--step-3);
-  color: var(--ink-muted);
-}
-
-.hero-actions {
-  margin-top: 2.4rem;
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.hero-panel {
-  position: absolute;
-  z-index: 1;
-  right: var(--gutter);
-  bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-  width: min(280px, 40vw);
-  background: rgba(14, 21, 38, 0.72);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--line-strong);
-  padding: 1.5rem 1.6rem;
-}
-
-.panel-label {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--gold-strong);
-  margin-bottom: 1.1rem;
-}
-
-.hero-panel dl {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-.hero-panel dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.8rem;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 0.7rem;
-}
-.hero-panel dl > div:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-.hero-panel dt {
-  color: var(--ink-faint);
-  font-size: 0.8rem;
-}
-.hero-panel dd {
-  margin: 0;
-  text-align: right;
-  font-size: 0.85rem;
-}
-
-@media (max-width: 900px) {
-  .hero {
-    min-height: auto;
-    padding-top: 60vw;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .hero-img {
-    object-position: 62% 22%;
-  }
-  .hero-panel {
-    position: static;
-    width: auto;
-    margin: 0 var(--gutter) 2rem;
-  }
-  .hero-content {
-    padding-block: 2.5rem 0;
-  }
-}
-
-@media (max-width: 560px) {
-  .hero {
-    padding-top: 78vw;
-  }
-}
+.hero { --lx: 60vw; --ly: 55vh; position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; padding-bottom: clamp(3rem, 6vw, 5rem); isolation: isolate; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; z-index: -2; filter: saturate(1.1) contrast(1.05); }
+/* darkness with a moving pool of candlelight */
+.dark { position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(circle clamp(180px, 24vw, 380px) at var(--lx) var(--ly), rgba(13,7,9,0) 0%, rgba(13,7,9,.55) 55%, rgba(13,7,9,.93) 100%),
+  linear-gradient(to top, rgba(13,7,9,.95), transparent 45%); }
+.stack { position: relative; }
+h1 { font-size: clamp(5rem, 2rem + 24vw, 22rem); line-height: .78; margin-block: 1rem 2.5rem; letter-spacing: -.05em; }
+.l1 { color: var(--ink); }
+.l2 { font-size: .52em; margin-left: .9em; letter-spacing: -.02em; color: var(--gold-strong); display: inline-block; transform: translateY(.1em); }
+.l3 { -webkit-text-stroke: 1.5px var(--sand); margin-left: 0.3em; }
+.bottom { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.lede { max-width: 34ch; color: var(--ink-muted); font-size: 1.05rem; }
+.actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+.vert { position: absolute; right: 1.1rem; top: 50%; writing-mode: vertical-rl; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-muted); transform: translateY(-50%) rotate(180deg); }
+.cue { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); font-family: var(--font-mono); font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-faint); }
+@media (max-width: 700px) { .vert, .cue { display: none; } .l2 { margin-left: .3em; } }
 </style>

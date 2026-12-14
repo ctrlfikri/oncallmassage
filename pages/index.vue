@@ -1,12 +1,11 @@
-<script setup lang="ts">
-useHead({ title: 'Geli-Geli Odyssey — On-Call Massage, Kuala Lumpur' })
-</script>
-
 <template>
   <div>
     <HeroSection />
     <TrustBar />
+    <ManifestoSection />
     <ServicesSection />
+    <RitualComposer />
+    <BreathOrb />
     <WhyUsSection />
     <CoverageSection />
     <TestimonialsSection />

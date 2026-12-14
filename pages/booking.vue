@@ -5,7 +5,7 @@ const route = useRoute()
 const { buildLink } = useWhatsapp()
 
 const steps = ['Experience', 'Duration', 'Location', 'Your details', 'Review']
-const current = ref(0)
+const current = ref(route.query.experience && route.query.duration ? 2 : route.query.experience ? 1 : 0)
 
 const pricing: Record<string, Record<string, string>> = {
   Solo: { '60 min': 'RM150', '90 min': 'RM200', '120 min': 'RM300' },
@@ -14,14 +14,14 @@ const pricing: Record<string, Record<string, string>> = {
 
 const form = reactive({
   experience: (route.query.experience as string) || '',
-  duration: '',
+  duration: (route.query.duration as string) || '',
   locationType: '',
   locationName: '',
   date: '',
   time: '',
   guestName: '',
   phone: '',
-  notes: ''
+  notes: (route.query.notes as string) || ''
 })
 
 const price = computed(() => {
@@ -226,7 +226,7 @@ const whatsappHref = computed(() =>
 
 <style scoped>
 .booking {
-  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) var(--section-y);
+  padding-block: clamp(7rem, 6rem + 4vw, 9.5rem) var(--section-y);
 }
 
 .booking-head {
@@ -318,7 +318,7 @@ const whatsappHref = computed(() =>
 .choice:hover { border-color: var(--gold); }
 .choice.selected {
   border-color: var(--gold);
-  background: rgba(204, 159, 76, 0.08);
+  background: rgba(217, 130, 91, 0.08);
 }
 .choice-title {
   font-family: var(--font-display);

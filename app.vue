@@ -1,5 +1,6 @@
 <template>
   <div>
+    <NightClock />
     <AppHeader />
     <main>
       <NuxtPage />
